@@ -1,0 +1,7 @@
+# kind: view
+# name: assistance
+# recorded: 2026-04-20 16:38:02
+# screen: 2240x1124
+#
+TAP 117 194
+TAP 609 1011

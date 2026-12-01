@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>HMI Language Report — lang_test_20260521_125935</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;color:#1a1a2e}
+header{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;padding:26px 34px}
+header h1{font-size:1.45rem;font-weight:700}
+header p{font-size:.8rem;opacity:.6;margin-top:4px}
+.summary{display:flex;gap:12px;padding:18px 34px;flex-wrap:wrap}
+.stat{background:#fff;border-radius:10px;padding:12px 20px;flex:1;min-width:110px;
+       box-shadow:0 1px 4px rgba(0,0,0,.07);text-align:center}
+.stat .num{font-size:1.8rem;font-weight:700}
+.stat .lbl{font-size:.7rem;color:#888;margin-top:2px;text-transform:uppercase;letter-spacing:.4px}
+.cp{color:#16a34a}.cf{color:#dc2626}.cl{color:#d97706}.ce{color:#7c3aed}.ct{color:#2563eb}
+.cards{display:flex;gap:12px;padding:0 34px 18px;flex-wrap:wrap}
+.card{background:#fff;border-radius:10px;padding:12px 18px;flex:1;min-width:150px;
+       box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.card h3{font-size:.88rem;font-weight:600;margin-bottom:6px}
+.bar{height:7px;border-radius:99px;background:#e5e7eb;overflow:hidden;margin-bottom:4px}
+.bar-fill{height:100%;background:#16a34a;border-radius:99px}
+.card p{font-size:.7rem;color:#888}
+.sec{margin:0 34px 26px}
+.sec h2{font-size:.95rem;font-weight:700;margin-bottom:10px}
+.mwrap{overflow-x:auto}
+table.m{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;
+         overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+table.m th{background:#1a1a2e;color:#fff;padding:9px 13px;font-size:.75rem;
+            font-weight:600;text-align:left;white-space:nowrap}
+table.m td{padding:7px 11px;border-bottom:1px solid #f1f5f9;font-size:.78rem;vertical-align:top}
+table.m td.vn{font-weight:500;white-space:nowrap;padding-left:14px;color:#374151}
+table.m tr:last-child td{border-bottom:none}
+/* Cell badge */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;
+        border-radius:99px;font-size:.72rem;font-weight:700;cursor:pointer;
+        white-space:nowrap;transition:opacity .15s}
+.badge:hover{opacity:.75}
+/* Step list inside expanded cell */
+.steps-panel{display:none;margin-top:8px;border-top:1px solid #e5e7eb;padding-top:8px}
+.steps-panel.open{display:block}
+.step-row{display:flex;align-items:flex-start;gap:6px;padding:4px 0;
+           border-bottom:1px solid #f8fafc;font-size:.72rem}
+.step-row:last-child{border-bottom:none}
+.step-icon{flex-shrink:0;width:18px;text-align:center}
+.step-info{flex:1;min-width:0}
+.step-action{font-weight:600;color:#374151;white-space:nowrap;overflow:hidden;
+              text-overflow:ellipsis;max-width:260px}
+.step-detail{color:#6b7280;margin-top:1px}
+.step-conf{color:#9ca3af;font-size:.68rem}
+.step-img-toggle{color:#2563eb;cursor:pointer;font-size:.68rem;text-decoration:underline;
+                  display:inline-block;margin-top:2px}
+.step-img{display:none;margin-top:4px}
+.step-img img{max-width:100%;border-radius:5px;border:1px solid #e5e7eb}
+.step-img.open{display:block}
+.step-toggle{color:#2563eb;cursor:pointer;font-size:.68rem;text-decoration:underline;
+              display:inline-block;margin-top:3px;margin-right:10px}
+.step-toggle:hover{opacity:.7}
+.step-ocr{display:none;margin-top:5px;background:#1e1e2e;color:#a6e3a1;
+           font-family:monospace;font-size:.72rem;padding:8px 10px;
+           border-radius:6px;white-space:pre-wrap;word-break:break-word;
+           max-height:160px;overflow-y:auto;line-height:1.5}
+.step-ocr.open{display:block}
+/* Word breakdown panel */
+.word-panel{display:none;margin-top:6px;padding:8px 10px;background:#f8fafc;
+             border:1px solid #e5e7eb;border-radius:6px}
+.word-panel.open{display:block}
+.word-panel .wp-title{font-size:.7rem;font-weight:700;color:#374151;
+                        text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.word-panel .wp-explanation{font-size:.72rem;color:#6b7280;margin-bottom:8px;
+                              line-height:1.5;font-style:italic}
+.word-grid{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.word-chip{display:inline-flex;flex-direction:column;align-items:center;
+            padding:3px 7px;border-radius:5px;font-size:.7rem;font-weight:600;
+            border:1px solid transparent}
+.word-chip.good{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.word-chip.warn{background:#fef9c3;color:#854d0e;border-color:#fde68a}
+.word-chip.ambig{background:#dbeafe;color:#1e40af;border-color:#bfdbfe}
+.word-chip .wc-conf{font-size:.62rem;font-weight:400;opacity:.75;margin-top:1px}
+.candidates-bar{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.cand-item{display:inline-flex;align-items:center;gap:4px;
+            padding:2px 8px;border-radius:99px;font-size:.68rem;font-weight:600}
+.cand-item.top{background:#1a1a2e;color:#fff}
+.cand-item.rest{background:#e5e7eb;color:#374151}
+/* Button check results */
+.btn-check{margin-top:5px;padding:6px 10px;border-radius:6px;font-size:.72rem;
+            border-left:3px solid #e5e7eb}
+.btn-check.pass{border-color:#16a34a;background:#f0fdf4}
+.btn-check.fail{border-color:#dc2626;background:#fef2f2}
+.btn-check.low{border-color:#d97706;background:#fef9c3}
+.btn-check.err{border-color:#7c3aed;background:#ede9fe}
+.btn-check .bct{font-weight:700;margin-bottom:2px}
+.btn-check .bcd{color:#6b7280}
+.color-swatch{display:inline-block;width:14px;height:14px;border-radius:3px;
+               vertical-align:middle;margin:0 3px;border:1px solid rgba(0,0,0,.15)}
+footer{text-align:center;padding:22px;color:#aaa;font-size:.72rem}
+</style></head><body>
+<header>
+  <h1>🖥 HMI Language Test Report</h1>
+  <p>Run: lang_test_20260521_125935 &nbsp;|&nbsp; 2026-05-21 12:59:35 &nbsp;|&nbsp;
+     1 language(s) × 1 view(s) — per-step checks</p>
+</header>
+
+<div class="summary">
+  <div class="stat"><div class="num ct">1</div><div class="lbl">Views Checked</div></div>
+  <div class="stat"><div class="num cp">0</div><div class="lbl">Passed</div></div>
+  <div class="stat"><div class="num cf">0</div><div class="lbl">Failed</div></div>
+  <div class="stat"><div class="num cl">0</div><div class="lbl">Low Conf.</div></div>
+  <div class="stat"><div class="num ce">1</div><div class="lbl">Errors</div></div>
+  <div class="stat"><div class="num">0.0%</div><div class="lbl">Pass Rate</div></div>
+</div>
+
+<div class="cards">
+  <div class="card"><h3>English</h3>
+  <div class="bar"><div class="bar-fill" style="width:0%"></div></div>
+  <p>0/1 views passed &nbsp;·&nbsp; 0%</p></div>
+</div>
+<div class="sec"><h2>📈 Pass Rate Trend — last 4 runs</h2><div style="background:white;border-radius:10px;padding:14px 18px;box-shadow:0 1px 4px rgba(0,0,0,.07)"><svg viewBox="0 0 520 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;height:80px"><line x1="30" y1="50.0" x2="490" y2="50.0" stroke="#e5e7eb" stroke-width="1"/><text x="26" y="54.0" text-anchor="end" font-size="9" fill="#9ca3af">0%</text><line x1="30" y1="45.0" x2="490" y2="45.0" stroke="#e5e7eb" stroke-width="1"/><text x="26" y="49.0" text-anchor="end" font-size="9" fill="#9ca3af">25%</text><line x1="30" y1="40.0" x2="490" y2="40.0" stroke="#e5e7eb" stroke-width="1"/><text x="26" y="44.0" text-anchor="end" font-size="9" fill="#9ca3af">50%</text><line x1="30" y1="35.0" x2="490" y2="35.0" stroke="#e5e7eb" stroke-width="1"/><text x="26" y="39.0" text-anchor="end" font-size="9" fill="#9ca3af">75%</text><line x1="30" y1="30.0" x2="490" y2="30.0" stroke="#e5e7eb" stroke-width="1"/><text x="26" y="34.0" text-anchor="end" font-size="9" fill="#9ca3af">100%</text><polyline points="30.0,30.0 183.3,30.0 336.7,50.0 490.0,50.0" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/><circle cx="30.0" cy="30.0" r="4" fill="#16a34a" stroke="white" stroke-width="1.5"><title>20260508_11: 100.0%</title></circle><text x="30.0" y="78" text-anchor="middle" font-size="8" fill="#9ca3af">60508_11</text><circle cx="183.3" cy="30.0" r="4" fill="#16a34a" stroke="white" stroke-width="1.5"><title>20260508_11: 100.0%</title></circle><text x="183.3" y="78" text-anchor="middle" font-size="8" fill="#9ca3af">60508_11</text><circle cx="336.7" cy="50.0" r="4" fill="#dc2626" stroke="white" stroke-width="1.5"><title>20260521_12: 0.0%</title></circle><text x="336.7" y="78" text-anchor="middle" font-size="8" fill="#9ca3af">60521_12</text><circle cx="490.0" cy="50.0" r="4" fill="#dc2626" stroke="white" stroke-width="1.5"><title>20260521_12: 0.0%</title></circle><text x="490.0" y="78" text-anchor="middle" font-size="8" fill="#9ca3af">60521_12</text></svg><div style="font-size:.7rem;color:#9ca3af;margin-top:4px">Hover dots for run details. Green ≥ 90% · Orange ≥ 60% · Red &lt; 60%</div></div></div>
+<div class="sec"><h2>📊 Language × View Matrix &nbsp;<small style="font-weight:400;color:#888">— click any cell to expand per-step results</small></h2><div class="mwrap"><table class="m"><thead><tr>
+  <th style="min-width:130px">View</th>
+  <th>English</th>
+</tr></thead><tbody>
+<tr>
+  <td class="vn">📱 settings</td>
+  <td>
+    <span class="badge" style="background:#ede9fe;color:#7c3aed" onclick="toggle('c0')">💥 ERROR 🏠✗ &nbsp;0/0</span>
+    <div class="steps-panel" id="c0">
+    </div>
+  </td>
+</tr>
+</tbody></table></div></div>
+<script>
+function toggle(id){document.getElementById(id).classList.toggle('open')}
+function toggleEl(id){document.getElementById(id).classList.toggle('open')}
+</script>
+<footer>HMI Language Test Framework — click any matrix cell to expand per-step results</footer>
+</body></html>

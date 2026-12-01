@@ -1,0 +1,7 @@
+# kind: setup
+# name: home_reset
+# recorded: 2026-04-24 16:44:00
+# screen: 2240x1124
+SELECT_LANGUAGE home_reset
+#
+TAP 120 82

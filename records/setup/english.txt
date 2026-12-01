@@ -1,0 +1,11 @@
+# kind: setup
+# name: english
+# recorded: 2026-04-20 11:53:07
+# screen: 2240x1124
+SELECT_LANGUAGE english
+#
+TAP 708 44
+TAP 315 374
+TAP 531 352
+TAP 417 380
+TAP 102 194

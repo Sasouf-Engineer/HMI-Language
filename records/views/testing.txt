@@ -1,0 +1,51 @@
+# kind: view
+# name: testing
+# recorded: 2026-11-03 11:44:33
+# screen: 2240x1124
+#
+# tap: dist=4px reach=4px time=80ms speed=45px/s
+TAP 699 60
+# fast flick: dist=623px reach=623px time=288ms speed=2163px/s
+SWIPE 936 1031 888 410 288
+# fast flick: dist=403px reach=403px time=112ms speed=3597px/s
+SWIPE 774 468 735 869 112
+# tap: dist=0px reach=0px time=61ms speed=0px/s
+TAP 504 360
+# fast flick: dist=399px reach=399px time=195ms speed=2046px/s
+SWIPE 867 945 867 546 195
+# tap: dist=0px reach=0px time=71ms speed=0px/s
+TAP 486 466
+# fast flick: dist=327px reach=327px time=121ms speed=2703px/s
+SWIPE 777 865 780 538 121
+# tap: dist=3px reach=3px time=70ms speed=43px/s
+TAP 123 186
+# fast flick: dist=476px reach=476px time=133ms speed=3579px/s
+SWIPE 417 474 387 949 133
+# tap: dist=2px reach=2px time=58ms speed=34px/s
+TAP 372 514
+# fast flick: dist=511px reach=511px time=206ms speed=2482px/s
+SWIPE 777 919 825 410 206
+# tap: dist=3px reach=3px time=60ms speed=50px/s
+TAP 117 222
+# tap: dist=0px reach=0px time=59ms speed=0px/s
+TAP 456 358
+# tap: dist=0px reach=0px time=57ms speed=0px/s
+TAP 93 220
+# tap: dist=3px reach=3px time=71ms speed=42px/s
+TAP 537 875
+# fast flick: dist=438px reach=438px time=184ms speed=2382px/s
+SWIPE 915 877 882 440 184
+# tap: dist=0px reach=0px time=50ms speed=0px/s
+TAP 114 224
+# fast flick: dist=377px reach=377px time=145ms speed=2602px/s
+SWIPE 561 566 519 941 145
+# tap: dist=3px reach=3px time=60ms speed=50px/s
+TAP 138 88
+# tap: dist=0px reach=0px time=51ms speed=0px/s
+TAP 237 82
+# fast flick: dist=1205px reach=1205px time=185ms speed=6516px/s
+SWIPE 1786 637 585 741 185
+# fast flick: dist=551px reach=551px time=111ms speed=4961px/s
+SWIPE 1375 659 825 687 111
+# fast flick: dist=530px reach=530px time=142ms speed=3734px/s
+SWIPE 540 731 1065 657 142

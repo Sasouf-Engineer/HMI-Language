@@ -1,0 +1,18 @@
+# ── Core ─────────────────────────────────────────────
+Pillow>=10.0.0
+numpy>=1.24.0,<2.0
+
+# ── OCR: PaddleOCR (replaces EasyOCR) ────────────────
+# Pinned to the 2.x API used by lang_checker.py (3.x removed show_log/use_gpu/cls)
+paddlepaddle==2.6.2
+paddleocr==2.7.3
+
+# ── Language detection ────────────────────────────────
+lingua-language-detector>=2.0.0   # primary — excellent on short HMI labels
+langdetect>=1.0.9                  # secondary fallback
+
+# ── Optional: transformer fallback ───────────────────
+# Only needed for ambiguous edge cases. ~1GB download.
+# Skip if ZScaler blocks HuggingFace.
+# transformers>=4.30.0
+# torch>=2.0.0
