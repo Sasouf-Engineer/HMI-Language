@@ -210,7 +210,9 @@ Inspect the screenshot in the report.
 
 
 ## ERRORS FIX:
-
+ADB fix:
+You need to add ADB.exe PATH under Environnement variable system PATH 
+---------
 Fixing [WARN] paddleocr not installed on Windows (GUI & CLI)
 
 When the test runner displays:
