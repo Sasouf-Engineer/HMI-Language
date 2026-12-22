@@ -1,7 +1,8 @@
 # ═══════════════════════════════════════════════════════
 #  HMI Language Test Framework  —  config.py
 # ═══════════════════════════════════════════════════════
-
+import os
+os.environ.setdefault("ANDROID_SERIAL", "172.16.250.248:5555")
 # ADB input device
 DEVICE = "/dev/input/event0"
 
