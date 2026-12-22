@@ -227,6 +227,11 @@ it means the Python interpreter executing the script failed on import paddleocr.
 step1 to fix:
 Open Command Prompt (cmd.exe) and run:
 py -0p
+
+
 step2:Run this single command using the exact <GUI_PYTHON> path found in Step 1:
+
 "<GUI_PYTHON>" -m pip install setuptools paddlepaddle==2.6.2 paddleocr==2.7.3 "numpy==1.26.4" "scipy<1.14" "opencv-python<4.10" "opencv-contrib-python<4.10"
+
+
 step3:install microsoft visual c++ on the pc if missing fixing the dll problems
