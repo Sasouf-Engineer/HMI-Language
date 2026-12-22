@@ -207,3 +207,24 @@ Inspect the screenshot in the report.
 - **Screens with only icons**: these will always be LOW_CONFIDENCE — expected behaviour.
 - **Slow animations**: increase `DYNAMIC_MAX_WAIT` in config if screens take longer to settle.
 - **Adding a new language**: add it to `LANGUAGES` and `EASYOCR_LANG_MAP` in config.py, then record `python record.py setup <LanguageName>`.
+
+
+## ERRORS FIX:
+
+Fixing [WARN] paddleocr not installed on Windows (GUI & CLI)
+
+When the test runner displays:
+[WARN] paddleocr not installed — run: pip install paddlepaddle paddleocr
+
+it means the Python interpreter executing the script failed on import paddleocr. On Windows, this happens for one of four reasons:
+1. The GUI is launching a different python.exe than the one where you installed paddleocr.
+2. Windows is missing the Microsoft Visual C++ Redistributable (ImportError: DLL load failed while importing libpaddle).
+3. Python 3.12 is missing setuptools (ModuleNotFoundError: No module named 'setuptools').
+4. numpy 2.x or scipy 1.14+ was installed, breaking compatibility with paddleocr / opencv-python (AttributeError: module 'numpy' has no attribute 'long').
+
+step1 to fix:
+Open Command Prompt (cmd.exe) and run:
+py -0p
+step2:Run this single command using the exact <GUI_PYTHON> path found in Step 1:
+"<GUI_PYTHON>" -m pip install setuptools paddlepaddle==2.6.2 paddleocr==2.7.3 "numpy==1.26.4" "scipy<1.14" "opencv-python<4.10" "opencv-contrib-python<4.10"
+step3:install microsoft visual c++ on the pc if missing fixing the dll problems
